@@ -12,6 +12,7 @@ import {
 } from './KomodoMascotBuilder';
 import { getMascotExpressionVariant } from './mascotExpressions';
 import { buildAdventureEnvironment, type EnvironmentHandle } from './Environments3D';
+import { getEnvironmentBackdrop } from './environmentBackdrops';
 
 interface KomodoStage3DProps {
   emotion: KomodoEmotion;
@@ -20,8 +21,6 @@ interface KomodoStage3DProps {
   className?: string;
   caption?: string;
 }
-
-const COVE_BACKDROP_SRC = '/assets/aistudio/images__1__fb43ecc0.jpeg';
 
 const EMOTION_LABELS: Record<KomodoEmotion, string> = {
   idle: 'Siap Berpetualang',
@@ -74,7 +73,7 @@ export const KomodoStage3D: React.FC<KomodoStage3DProps> = ({
   const [webglFailed, setWebglFailed] = useState(false);
   const [fallbackDataUrl, setFallbackDataUrl] = useState<string | null>(null);
 
-  const useUploadedCoveBackdrop = environment === 'komodo_island';
+  const backdrop = getEnvironmentBackdrop(environment);
   const showFallback = lowGraphics || webglFailed;
   const expressionVariant = getMascotExpressionVariant(emotion);
 
@@ -247,17 +246,13 @@ export const KomodoStage3D: React.FC<KomodoStage3DProps> = ({
       activeEnvHandle = buildAdventureEnvironment(envKey, maxAniso);
       activeEnvKey = envKey;
       scene.add(activeEnvHandle.group);
-      if (envKey === 'komodo_island') {
-        // Keep transparent WebGL canvas so the uploaded tropical cove background shines cleanly behind Komodo
-        scene.background = null;
-        scene.fog = null;
-      } else {
-        scene.background = new THREE.Color(activeEnvHandle.skyColor);
-        scene.fog = new THREE.FogExp2(activeEnvHandle.fogColor, 0.032);
-      }
+      // Keep transparent WebGL canvas across all worlds so each 3D clipart backdrop renders cleanly behind Komodo
+      scene.background = null;
+      scene.fog = null;
       keyLight.color.setHex(activeEnvHandle.keyColor);
       hemiLight.color.setHex(activeEnvHandle.hemiSky);
       hemiLight.groundColor.setHex(activeEnvHandle.hemiGround);
+      renderer.render(scene, camera);
     };
 
     applyEnvironment(envRef.current);
@@ -413,26 +408,25 @@ export const KomodoStage3D: React.FC<KomodoStage3DProps> = ({
 
   return (
     <div
-      className={`relative w-full h-full overflow-hidden rounded-2xl border border-[#172A46]/15 bg-[#CBEAF5] shadow-sm ${className}`}
+      className={`relative w-full h-full overflow-hidden rounded-2xl border border-[#172A46]/15 ${backdrop.containerBgClass} shadow-sm ${className}`}
       data-testid="komodo-3d-stage"
       data-emotion={emotion}
       data-expression-variant={expressionVariant}
       data-environment={environment}
     >
-      {/* Uploaded Tropical Cove Environment Background */}
-      {useUploadedCoveBackdrop && (
-        <img
-          src={COVE_BACKDROP_SRC}
-          alt="Latar Pantai Teluk Pulau Komodo"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_58%] scale-[1.14] select-none"
-        />
-      )}
+      {/* 3D Clipart Scenic Backdrop */}
+      <img
+        src={backdrop.src}
+        alt={backdrop.alt}
+        referrerPolicy="no-referrer"
+        data-testid="komodo-stage-backdrop"
+        className={`pointer-events-none absolute inset-0 h-full w-full select-none transition-opacity duration-300 ${backdrop.imgClassName}`}
+      />
 
       {/* Subtle bottom ground-contact gradient so foreground Komodo & caption stay crisp without hiding scenery */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F1D33]/35 via-[#0F1D33]/10 to-transparent"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t ${backdrop.overlayScrimClass}`}
       />
 
       {!showFallback ? (

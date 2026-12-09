@@ -205,7 +205,7 @@ export const PublicHomepage: React.FC<PublicHomepageProps> = ({
           </div>
           <div>
             <div className="font-mono text-2xl font-extrabold tabular-nums text-[#172A46]">
-              6 Dunia 3D
+              7 Dunia 3D
             </div>
             <div className="text-xs font-medium text-[#475569]">Pulau Komodo hingga Antariksa</div>
           </div>

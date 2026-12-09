@@ -809,6 +809,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       <option value="ancient_temple">Candi Kuno</option>
                       <option value="underwater_world">Dunia Bawah Laut</option>
                       <option value="mountain_adventure">Petualangan Gunung</option>
+                      <option value="snowy_mountain">Pegunungan Salju</option>
                       <option value="space_exploration">Jelajah Antariksa</option>
                     </select>
                   </div>

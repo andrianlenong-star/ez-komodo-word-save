@@ -37,6 +37,7 @@ import {
 import { api } from '../../services/api';
 import { soundEngine } from '../../services/audio';
 import { KomodoStage3D } from './komodo3d/KomodoStage3D';
+import { ENVIRONMENT_LABELS } from './komodo3d/environmentBackdrops';
 import { PictureClueSvg } from './PictureClueSvg';
 
 interface WordRescueGameProps {
@@ -63,14 +64,6 @@ const MODE_LABELS: Record<GameMode, string> = {
   daily_challenge: 'Tantangan Harian',
 };
 
-const ENVIRONMENT_LABELS: Record<AdventureEnvironment, string> = {
-  komodo_island: 'Pulau Komodo',
-  tropical_forest: 'Hutan Tropis',
-  ancient_temple: 'Candi Kuno',
-  underwater_world: 'Dunia Bawah Laut',
-  mountain_adventure: 'Petualangan Gunung',
-  space_exploration: 'Jelajah Antariksa',
-};
 
 export const WordRescueGame: React.FC<WordRescueGameProps> = ({
   questions,

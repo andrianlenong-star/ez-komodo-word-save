@@ -17,6 +17,7 @@ export type AdventureEnvironment =
   | 'ancient_temple'
   | 'underwater_world'
   | 'mountain_adventure'
+  | 'snowy_mountain'
   | 'space_exploration';
 
 export type GameMode =
