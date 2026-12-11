@@ -35,12 +35,9 @@ test('every AdventureEnvironment has a distinct label and backdrop configuration
 test('all file-backed 3D clipart assets exist inside public/assets/aistudio', () => {
   for (const env of ALL_ENVIRONMENTS) {
     const cfg = ENVIRONMENT_BACKDROPS[env];
-    if (cfg.src.startsWith('/assets/')) {
-      const fullPath = path.resolve(process.cwd(), 'public', cfg.src.slice(1));
-      assert.equal(fs.existsSync(fullPath), true, `missing asset file ${fullPath}`);
-    } else {
-      assert.ok(cfg.src.startsWith('data:image/svg+xml'), `unexpected src format for ${env}`);
-    }
+    assert.ok(cfg.src.startsWith('/assets/aistudio/'), `expected local asset path for ${env}`);
+    const fullPath = path.resolve(process.cwd(), 'public', cfg.src.slice(1));
+    assert.equal(fs.existsSync(fullPath), true, `missing asset file ${fullPath}`);
   }
 });
 
